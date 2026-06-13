@@ -1,0 +1,11 @@
+<RCC>
+    <qresource>
+        <file>Actions.qml</file>
+        <file>Content.qml</file>
+        <file>Dialogs.qml</file>
+        <file>Player.qml</file>
+        <file>Window.qml</file>
+        <file>musicplayer.js</file>
+        <file>qml.qmlproject</file>
+    </qresource>
+</RCC>
