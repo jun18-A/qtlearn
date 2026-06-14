@@ -6,3 +6,5 @@ MetadataReader::MetadataReader(QObject *parent)
 {
     qDebug() << "MetadataReader initialized (placeholder)";
 }
+
+#include "moc_metadatareader.cpp"

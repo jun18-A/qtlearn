@@ -10,7 +10,7 @@ set(QT_QML_GENERATE_QMLLS_INI ON)
 find_package(Qt6 REQUIRED COMPONENTS Quick Multimedia)
 qt_standard_project_setup(REQUIRES 6.11)
 
-# C++ 后端源文件（路径与你的 tree 输出一致）
+# C++ 后端源文件
 set(SOURCES_CXX
     src/musicmanager.cpp
     src/playlistmodel.cpp
@@ -35,7 +35,7 @@ qt_add_qml_module(appQTmusic
         resources/qml.qrc
 )
 
-# 设置 QML 输出目录，避免 CMake 警告
+# 设置 QML 输出目录
 set_target_properties(appQTmusic PROPERTIES
     QT_QML_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/qml"
 )
@@ -60,7 +60,7 @@ target_link_libraries(appQTmusic
         Qt6::Multimedia
 )
 
-# 安装相关（可选，如果不需要可以注释）
+# 安装相关
 include(GNUInstallDirs)
 set(CMAKE_INSTALL_PREFIX "/opt/${PROJECT_NAME}" CACHE PATH "Install path prefix" FORCE)
 install(TARGETS appQTmusic
