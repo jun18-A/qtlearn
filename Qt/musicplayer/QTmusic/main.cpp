@@ -7,7 +7,7 @@ int main(int argc, char *argv[])
 
     QQmlApplicationEngine engine;
 
-    engine.load(QUrl(QStringLiteral("qrc:/QTmusic/Main.qml")));
+    engine.load(QUrl(QStringLiteral("qrc:/qt/qml/QTmusic/Main.qml")));
 
     if (engine.rootObjects().isEmpty())
         return -1;
