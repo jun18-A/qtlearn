@@ -1,6 +1,6 @@
 #include <QDebug>
 #include <QObject>
-
+#include "metadatareader.moc"
 class MetadataReader : public QObject
 {
     Q_OBJECT
@@ -10,6 +10,3 @@ public:
         qDebug() << "MetadataReader initialized (placeholder)";
     }
 };
-
-#include "metadatareader.cpp"
-#include "metadatareader.moc"

@@ -24,6 +24,7 @@ qt_add_qml_module(appQTmusic
     SOURCES
         main.cpp
         ${SOURCES_CXX}
+        ${HEADERS_H}
     QML_FILES
         qml/Main.qml
         qml/components/ControlBar.qml
@@ -33,11 +34,20 @@ qt_add_qml_module(appQTmusic
         qml/styles/Style.qml
     RESOURCES
         resources/qml.qrc
+
 )
 
 # 设置 QML 输出目录，避免 CMake 警告
 set_target_properties(appQTmusic PROPERTIES
     QT_QML_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/qml"
+)
+
+# 注册头文件，让 AUTOMOC 正确发现并配对
+
+target_sources(appQTmusic PRIVATE
+    src/musicmanager.h
+    src/playlistmodel.h
+    src/metadatareader.h
 )
 
 # 包含头文件路径（虽然现在 .cpp 内定义类，但留作将来使用）

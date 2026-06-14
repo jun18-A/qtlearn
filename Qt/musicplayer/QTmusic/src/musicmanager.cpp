@@ -1,5 +1,6 @@
 #include <QDebug>
 #include <QObject>
+#include "musicmanager.moc"
 
 class MusicManager : public QObject
 {
@@ -10,6 +11,3 @@ public:
         qDebug() << "MusicManager initialized (placeholder)";
     }
 };
-
-#include "musicmanager.cpp"
-#include "musicmanager.moc"

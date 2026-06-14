@@ -1,6 +1,6 @@
 #include <QDebug>
 #include <QObject>
-
+#include "playlistmodel.moc"
 class PlaylistModel : public QObject
 {
     Q_OBJECT
@@ -10,6 +10,3 @@ public:
         qDebug() << "PlaylistModel initialized (placeholder)";
     }
 };
-
-#include "playlistmodel.cpp"
-#include "playlistmodel.moc"
