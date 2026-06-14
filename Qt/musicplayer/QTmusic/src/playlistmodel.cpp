@@ -11,5 +11,4 @@ public:
     }
 };
 
-#include "playlistmodel.cpp"
 #include "playlistmodel.moc"

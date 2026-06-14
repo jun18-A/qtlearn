@@ -11,5 +11,4 @@ public:
     }
 };
 
-#include "metadatareader.cpp"
 #include "metadatareader.moc"
