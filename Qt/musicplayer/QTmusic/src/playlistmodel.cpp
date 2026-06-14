@@ -1,14 +1,8 @@
+#include "playlistmodel.h"
 #include <QDebug>
-#include <QObject>
 
-class PlaylistModel : public QObject
+PlaylistModel::PlaylistModel(QObject *parent)
+    : QObject(parent)
 {
-    Q_OBJECT
-public:
-    explicit PlaylistModel(QObject *parent = nullptr) : QObject(parent)
-    {
-        qDebug() << "PlaylistModel initialized (placeholder)";
-    }
-};
-
-#include "playlistmodel.moc"
+    qDebug() << "PlaylistModel initialized (placeholder)";
+}

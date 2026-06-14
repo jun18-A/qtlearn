@@ -1,15 +1,8 @@
+#include "musicmanager.h"
 #include <QDebug>
-#include <QObject>
 
-class MusicManager : public QObject
+MusicManager::MusicManager(QObject *parent)
+    : QObject(parent)
 {
-    Q_OBJECT
-public:
-    explicit MusicManager(QObject *parent = nullptr) : QObject(parent)
-    {
-        qDebug() << "MusicManager initialized (placeholder)";
-    }
-};
-
-#include "musicmanager.cpp"
-#include "musicmanager.moc"
+    qDebug() << "MusicManager initialized (placeholder)";
+}

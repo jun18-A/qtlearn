@@ -1,14 +1,8 @@
+#include "metadatareader.h"
 #include <QDebug>
-#include <QObject>
 
-class MetadataReader : public QObject
+MetadataReader::MetadataReader(QObject *parent)
+    : QObject(parent)
 {
-    Q_OBJECT
-public:
-    explicit MetadataReader(QObject *parent = nullptr) : QObject(parent)
-    {
-        qDebug() << "MetadataReader initialized (placeholder)";
-    }
-};
-
-#include "metadatareader.moc"
+    qDebug() << "MetadataReader initialized (placeholder)";
+}

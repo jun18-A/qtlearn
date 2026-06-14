@@ -17,6 +17,12 @@ set(SOURCES_CXX
     src/metadatareader.cpp
 )
 
+set(HEADERS_H
+    src/musicmanager.h
+    src/playlistmodel.h
+    src/metadatareader.h
+)
+
 # QML 模块定义
 qt_add_qml_module(appQTmusic
     URI QTmusic
@@ -24,6 +30,7 @@ qt_add_qml_module(appQTmusic
     SOURCES
         main.cpp
         ${SOURCES_CXX}
+        ${HEADERS_H}
     QML_FILES
         qml/Main.qml
         qml/components/ControlBar.qml
