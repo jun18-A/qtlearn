@@ -1,3 +1,5 @@
+// Written by Wei Gong (open-src@qq.com) 2025-06-02
+
 #ifndef PLAYLISTMODEL_H
 #define PLAYLISTMODEL_H
 

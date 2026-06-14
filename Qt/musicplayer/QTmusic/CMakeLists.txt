@@ -17,12 +17,6 @@ set(SOURCES_CXX
     src/metadatareader.cpp
 )
 
-set(HEADERS_H
-    src/musicmanager.h
-    src/playlistmodel.h
-    src/metadatareader.h
-)
-
 # QML 模块定义
 qt_add_qml_module(appQTmusic
     URI QTmusic
@@ -30,7 +24,6 @@ qt_add_qml_module(appQTmusic
     SOURCES
         main.cpp
         ${SOURCES_CXX}
-        ${HEADERS_H}
     QML_FILES
         qml/Main.qml
         qml/components/ControlBar.qml
@@ -47,7 +40,7 @@ set_target_properties(appQTmusic PROPERTIES
     QT_QML_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/qml"
 )
 
-# 包含头文件路径（虽然现在 .cpp 内定义类，但留作将来使用）
+# 包含头文件路径
 target_include_directories(appQTmusic PRIVATE src)
 
 # C++ 标准
