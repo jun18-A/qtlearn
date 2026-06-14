@@ -6,5 +6,3 @@ MusicManager::MusicManager(QObject *parent)
 {
     qDebug() << "MusicManager initialized (placeholder)";
 }
-
-#include "moc_musicmanager.cpp"

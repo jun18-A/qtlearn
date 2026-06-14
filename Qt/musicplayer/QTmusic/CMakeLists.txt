@@ -40,6 +40,13 @@ set_target_properties(appQTmusic PROPERTIES
     QT_QML_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/qml"
 )
 
+# 注册头文件，让 AUTOMOC 正确发现并配对
+target_sources(appQTmusic PRIVATE
+    src/musicmanager.h
+    src/playlistmodel.h
+    src/metadatareader.h
+)
+
 # 包含头文件路径
 target_include_directories(appQTmusic PRIVATE src)
 

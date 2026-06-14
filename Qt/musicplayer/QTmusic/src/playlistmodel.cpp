@@ -6,5 +6,3 @@ PlaylistModel::PlaylistModel(QObject *parent)
 {
     qDebug() << "PlaylistModel initialized (placeholder)";
 }
-
-#include "moc_playlistmodel.cpp"
