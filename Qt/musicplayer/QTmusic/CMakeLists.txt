@@ -17,13 +17,16 @@ set(SOURCES_CXX
     src/metadatareader.cpp
 )
 
+# 创建可执行目标
+qt_add_executable(appQTmusic
+    main.cpp
+    ${SOURCES_CXX}
+)
+
 # QML 模块定义
 qt_add_qml_module(appQTmusic
     URI QTmusic
     VERSION 1.0
-    SOURCES
-        main.cpp
-        ${SOURCES_CXX}
     QML_FILES
         qml/Main.qml
         qml/components/ControlBar.qml
