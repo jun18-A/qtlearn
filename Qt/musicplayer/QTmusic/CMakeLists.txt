@@ -10,47 +10,44 @@ set(QT_QML_GENERATE_QMLLS_INI ON)
 find_package(Qt6 REQUIRED COMPONENTS Quick Multimedia)
 qt_standard_project_setup(REQUIRES 6.11)
 
-# C++ 后端源文件（路径与你的 tree 输出一致）
+# C++ 后端源文件
 set(SOURCES_CXX
     src/musicmanager.cpp
     src/playlistmodel.cpp
     src/metadatareader.cpp
 )
 
+# 创建可执行目标
+qt_add_executable(appQTmusic
+    main.cpp
+    ${SOURCES_CXX}
+)
+
 # QML 模块定义
 qt_add_qml_module(appQTmusic
     URI QTmusic
     VERSION 1.0
-    SOURCES
-        main.cpp
-        ${SOURCES_CXX}
-        ${HEADERS_H}
     QML_FILES
-        qml/Main.qml
-        qml/components/ControlBar.qml
-        qml/components/PlaylistView.qml
-        qml/components/VolumeSlider.qml
-        qml/components/ProgressBar.qml
-        qml/styles/Style.qml
-    RESOURCES
-        resources/qml.qrc
-
+        qml/Window.qml
+        qml/Content.qml
+        qml/Actions.qml
+        qml/Dialogs.qml
+        qml/Player.qml
 )
 
-# 设置 QML 输出目录，避免 CMake 警告
+# 设置 QML 输出目录
 set_target_properties(appQTmusic PROPERTIES
     QT_QML_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/qml"
 )
 
 # 注册头文件，让 AUTOMOC 正确发现并配对
-
 target_sources(appQTmusic PRIVATE
     src/musicmanager.h
     src/playlistmodel.h
     src/metadatareader.h
 )
 
-# 包含头文件路径（虽然现在 .cpp 内定义类，但留作将来使用）
+# 包含头文件路径
 target_include_directories(appQTmusic PRIVATE src)
 
 # C++ 标准
@@ -63,7 +60,7 @@ target_link_libraries(appQTmusic
         Qt6::Multimedia
 )
 
-# 安装相关（可选，如果不需要可以注释）
+# 安装相关
 include(GNUInstallDirs)
 set(CMAKE_INSTALL_PREFIX "/opt/${PROJECT_NAME}" CACHE PATH "Install path prefix" FORCE)
 install(TARGETS appQTmusic
