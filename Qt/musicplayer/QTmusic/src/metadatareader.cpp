@@ -30,9 +30,9 @@ void MetadataReader::onMediaStatusChanged(QMediaPlayer::MediaStatus status)
         status == QMediaPlayer::BufferedMedia ||
         status == QMediaPlayer::StalledMedia) {
         
-        QString title = m_player->metaData().value(QMediaMetaData::Key::Title).toString();
-        QString artist = m_player->metaData().value(QMediaMetaData::Key::Artist).toString();
-        QString album = m_player->metaData().value(QMediaMetaData::Key::AlbumTitle).toString();
+        QString title = m_player->metaData().value(QMediaMetaData::title).toString();
+        QString artist = m_player->metaData().value(QMediaMetaData::artist).toString();
+        QString album = m_player->metaData().value(QMediaMetaData::albumTitle).toString();
         qint64 duration = m_player->duration();
         
         // 如果元数据为空，使用文件名作为标题
