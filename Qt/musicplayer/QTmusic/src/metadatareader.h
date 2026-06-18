@@ -2,9 +2,10 @@
 #define METADATAREADER_H
 
 #include <QObject>
-#include <QtMultimedia/QMediaPlayer>
-#include <QtMultimedia/QAudioOutput>
-#include <QtMultimedia/QMediaMetaData>
+#include <QMediaPlayer>
+#include <QAudioOutput>
+#include <QMediaMetaData>
+#include <QUrl>
 
 class MetadataReader : public QObject
 {

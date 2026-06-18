@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Dialogs
 
 ApplicationWindow {
     id: window
@@ -55,7 +56,7 @@ ApplicationWindow {
                 text: "版本 1.0"
             }
             Label {
-                text: "基于 Qt 6 开发"
+                text: "基于 Qt 6.11 开发"
             }
         }
     }
@@ -67,8 +68,22 @@ ApplicationWindow {
         nameFilters: ["音频文件 (*.mp3 *.wav *.ogg *.flac)", "所有文件 (*)"]
         onAccepted: {
             for (let i = 0; i < selectedFiles.length; i++) {
-                musicManager.addSong(selectedFiles[i])
+                var url = selectedFiles[i]
+                metadataReader.readMetadata(url)
             }
+        }
+    }
+
+    Connections {
+        target: metadataReader
+        function onMetadataReady(title, artist, album, duration) {
+            musicManager.playlistModel.addSong(
+                fileDialog.selectedFiles[0],
+                title,
+                artist,
+                album,
+                duration
+            )
         }
     }
 }

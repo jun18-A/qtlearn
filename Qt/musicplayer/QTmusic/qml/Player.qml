@@ -1,16 +1,14 @@
 import QtQuick
 import QtMultimedia
 
-MediaPlayer {
-    id: player
+Item {
+    id: playerContainer
     
-    audioOutput: AudioOutput {
-        id: audioOutput
-    }
-    
-    onMediaStatusChanged: function(status) {
-        if (status === MediaPlayer.LoadedMedia) {
-            musicManager.onMediaLoaded()
+    MediaPlayer {
+        id: player
+        
+        audioOutput: AudioOutput {
+            id: audioOutput
         }
     }
 }

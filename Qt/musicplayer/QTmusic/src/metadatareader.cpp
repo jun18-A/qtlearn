@@ -7,7 +7,7 @@ MetadataReader::MetadataReader(QObject *parent)
     , m_audioOutput(new QAudioOutput(this))
 {
     m_player->setAudioOutput(m_audioOutput);
-    m_audioOutput->setMuted(true); // 静音，只读取元数据不播放
+    m_audioOutput->setMuted(true);
     
     connect(m_player, &QMediaPlayer::mediaStatusChanged,
             this, &MetadataReader::onMediaStatusChanged);
@@ -30,20 +30,18 @@ void MetadataReader::onMediaStatusChanged(QMediaPlayer::MediaStatus status)
         status == QMediaPlayer::BufferedMedia ||
         status == QMediaPlayer::StalledMedia) {
         
-        QString title = m_player->metaData().value(QMediaMetaData::title).toString();
-        QString artist = m_player->metaData().value(QMediaMetaData::artist).toString();
-        QString album = m_player->metaData().value(QMediaMetaData::albumTitle).toString();
+        QMediaMetaData metaData = m_player->metaData();
+        QString title = metaData.value(QMediaMetaData::Title).toString();
+        QString artist = metaData.value(QMediaMetaData::ContributingArtist).toString();
+        QString album = metaData.value(QMediaMetaData::AlbumTitle).toString();
         qint64 duration = m_player->duration();
         
-        // 如果元数据为空，使用文件名作为标题
         if (title.isEmpty()) {
             title = m_player->source().fileName().split('/').last();
         }
         
         emit metadataReady(title, artist, album, duration);
         
-        // 读取完成后停止播放器
         m_player->stop();
     }
 }
-

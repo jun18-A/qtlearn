@@ -119,4 +119,3 @@ QUrl PlaylistModel::getUrl(int index) const
         return QUrl();
     return m_songs[index].url;
 }
-

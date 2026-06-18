@@ -1,14 +1,16 @@
 #include "musicmanager.h"
+#include "playlistmodel.h"
 #include <QDebug>
 
 MusicManager::MusicManager(QObject *parent)
     : QObject(parent)
     , m_player(new QMediaPlayer(this))
     , m_audioOutput(new QAudioOutput(this))
+    , m_playlistModel(new PlaylistModel(this))
+    , m_currentIndex(-1)
 {
     m_player->setAudioOutput(m_audioOutput);
     
-    // 连接信号
     connect(m_player, &QMediaPlayer::playbackStateChanged,
             this, &MusicManager::onPlayerStateChanged);
     connect(m_player, &QMediaPlayer::durationChanged,
@@ -59,9 +61,18 @@ void MusicManager::setVolume(float volume)
     emit volumeChanged(volume);
 }
 
+PlaylistModel* MusicManager::playlistModel() const
+{
+    return m_playlistModel;
+}
+
 void MusicManager::play()
 {
-    m_player->play();
+    if (m_currentIndex < 0 && m_playlistModel->count() > 0) {
+        playIndex(0);
+    } else {
+        m_player->play();
+    }
 }
 
 void MusicManager::pause()
@@ -77,6 +88,42 @@ void MusicManager::stop()
 void MusicManager::setSource(const QUrl &url)
 {
     m_player->setSource(url);
+}
+
+void MusicManager::playIndex(int index)
+{
+    if (index < 0 || index >= m_playlistModel->count()) {
+        return;
+    }
+    
+    m_currentIndex = index;
+    m_playlistModel->setCurrentIndex(index);
+    QUrl url = m_playlistModel->getUrl(index);
+    m_player->setSource(url);
+    m_player->play();
+}
+
+void MusicManager::next()
+{
+    int nextIndex = m_currentIndex + 1;
+    if (nextIndex >= m_playlistModel->count()) {
+        nextIndex = 0;
+    }
+    playIndex(nextIndex);
+}
+
+void MusicManager::previous()
+{
+    int prevIndex = m_currentIndex - 1;
+    if (prevIndex < 0) {
+        prevIndex = m_playlistModel->count() - 1;
+    }
+    playIndex(prevIndex);
+}
+
+void MusicManager::seek(qint64 position)
+{
+    setPosition(position);
 }
 
 void MusicManager::onPlayerStateChanged(QMediaPlayer::PlaybackState state)
@@ -96,6 +143,16 @@ void MusicManager::onPositionChanged(qint64 position)
 
 void MusicManager::onMediaStatusChanged(QMediaPlayer::MediaStatus status)
 {
-    emit mediaStatusChanged(status);
+    if (status == QMediaPlayer::EndOfMedia) {
+        next();
+    }
 }
 
+void MusicManager::playCurrentIndex()
+{
+    if (m_currentIndex >= 0 && m_currentIndex < m_playlistModel->count()) {
+        QUrl url = m_playlistModel->getUrl(m_currentIndex);
+        m_player->setSource(url);
+        m_player->play();
+    }
+}

@@ -31,7 +31,7 @@ Item {
                 text: "版本 1.0"
             }
             Label {
-                text: "基于 Qt 6 开发"
+                text: "基于 Qt 6.11 开发"
             }
         }
     }

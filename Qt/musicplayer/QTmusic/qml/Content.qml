@@ -5,14 +5,10 @@ import QtQuick.Layouts
 Item {
     id: content
     
-    property alias player: player
-    property alias playlist: playlist
-    
     ColumnLayout {
         anchors.fill: parent
         spacing: 0
         
-        // 播放列表区域
         ListView {
             id: playlist
             Layout.fillWidth: true
@@ -48,7 +44,6 @@ Item {
             ScrollBar.vertical: ScrollBar {}
         }
         
-        // 控制栏
         Rectangle {
             Layout.fillWidth: true
             height: 120
@@ -59,7 +54,6 @@ Item {
                 anchors.margins: 10
                 spacing: 10
                 
-                // 进度条
                 Slider {
                     id: progressBar
                     Layout.fillWidth: true
@@ -73,20 +67,19 @@ Item {
                     }
                 }
                 
-                // 控制按钮
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 20
                     
                     Button {
                         text: "上一首"
-                        enabled: musicManager.canGoPrevious
+                        enabled: musicManager.playlistModel.count > 0
                         onClicked: musicManager.previous()
                     }
                     
                     Button {
                         text: musicManager.isPlaying ? "暂停" : "播放"
-                        enabled: musicManager.canPlay
+                        enabled: musicManager.playlistModel.count > 0
                         onClicked: {
                             if (musicManager.isPlaying) {
                                 musicManager.pause()
@@ -104,13 +97,12 @@ Item {
                     
                     Button {
                         text: "下一首"
-                        enabled: musicManager.canGoNext
+                        enabled: musicManager.playlistModel.count > 0
                         onClicked: musicManager.next()
                     }
                     
                     Item { Layout.fillWidth: true }
                     
-                    // 音量控制
                     RowLayout {
                         spacing: 10
                         
@@ -130,21 +122,23 @@ Item {
                     }
                 }
                 
-                // 当前播放信息
                 Label {
                     Layout.fillWidth: true
-                    text: musicManager.currentSongTitle || "未播放"
+                    text: {
+                        var idx = musicManager.playlistModel.currentIndex
+                        if (idx >= 0 && musicManager.playlistModel.count > 0) {
+                            return musicManager.playlistModel.data(
+                                musicManager.playlistModel.index(idx, 0),
+                                257
+                            ) || "未播放"
+                        }
+                        return "未播放"
+                    }
                     font.pixelSize: 14
                     color: "#666"
                     elide: Text.ElideRight
                 }
             }
         }
-    }
-    
-    // 隐藏的播放器
-    Player {
-        id: player
-        visible: false
     }
 }
