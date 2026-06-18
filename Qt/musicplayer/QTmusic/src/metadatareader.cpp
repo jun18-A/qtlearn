@@ -47,4 +47,3 @@ void MetadataReader::onMediaStatusChanged(QMediaPlayer::MediaStatus status)
     }
 }
 
-#include "metadatareader.moc"

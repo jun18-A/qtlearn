@@ -120,4 +120,3 @@ QUrl PlaylistModel::getUrl(int index) const
     return m_songs[index].url;
 }
 
-#include "playlistmodel.moc"

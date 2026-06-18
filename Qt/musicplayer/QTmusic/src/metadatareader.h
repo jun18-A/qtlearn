@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QtMultimedia/QMediaPlayer>
 #include <QtMultimedia/QAudioOutput>
+#include <QtMultimedia/QMediaMetaData>
 
 class MetadataReader : public QObject
 {

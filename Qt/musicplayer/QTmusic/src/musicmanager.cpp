@@ -99,4 +99,3 @@ void MusicManager::onMediaStatusChanged(QMediaPlayer::MediaStatus status)
     emit mediaStatusChanged(status);
 }
 
-#include "musicmanager.moc"
