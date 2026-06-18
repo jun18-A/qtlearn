@@ -28,14 +28,11 @@ qt_add_qml_module(appQTmusic
     URI QTmusic
     VERSION 1.0
     QML_FILES
-        qml/Main.qml
-        qml/components/ControlBar.qml
-        qml/components/PlaylistView.qml
-        qml/components/VolumeSlider.qml
-        qml/components/ProgressBar.qml
-        qml/styles/Style.qml
-    RESOURCES
-        resources/qml.qrc
+        qml/Window.qml
+        qml/Content.qml
+        qml/Actions.qml
+        qml/Dialogs.qml
+        qml/Player.qml
 )
 
 # 设置 QML 输出目录

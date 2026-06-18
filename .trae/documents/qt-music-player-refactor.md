@@ -33,7 +33,8 @@ QTmusic/
 - `Actions.qml` - 定义 Action（打开、保存、退出、关于）
 - `Dialogs.qml` - 对话框（文件打开、保存、关于）
 - `Player.qml` - MediaPlayer 封装
-- `musicplayer.js` - JavaScript 控制器
+
+**注意**：原 qtdev 使用了 `musicplayer.js` 作为控制器，但为了简化学习曲线，本次重构将控制逻辑直接写在 QML 中，不使用 JavaScript 文件。
 
 **freetext 架构（CMake）：**
 - 使用 `qt_add_executable` 创建可执行目标
@@ -54,7 +55,7 @@ QTmusic/
   - 菜单栏：文件（打开、退出）、帮助（关于）
   - 工具栏：打开按钮
   - 内容区域：Content 组件
-  - 导入 Controller（musicplayer.js）
+  - 控制逻辑直接写在 QML 中（不使用 JS 控制器）
 
 - `qml/Content.qml` - 内容区域
   - 包含 Player（MediaPlayer 封装）
@@ -74,12 +75,6 @@ QTmusic/
 - `qml/Player.qml` - MediaPlayer 封装
   - 包含 AudioOutput
   - 暴露播放状态、进度、音量等属性
-
-- `qml/musicplayer.js` - JavaScript 控制器
-  - initial(): 初始化
-  - open(): 打开文件对话框
-  - play(): 播放
-  - pause(): 暂停
 
 ### 2. C++ 后端增强
 
@@ -156,7 +151,6 @@ qt_add_qml_module(appQTmusic
         qml/Actions.qml
         qml/Dialogs.qml
         qml/Player.qml
-        qml/musicplayer.js
     RESOURCES
         resources/qml.qrc
 )
@@ -188,7 +182,6 @@ install(TARGETS appQTmusic
 4. 创建 `qml/Actions.qml` - Action 定义
 5. 创建 `qml/Dialogs.qml` - 对话框
 6. 创建 `qml/Player.qml` - MediaPlayer 封装
-7. 创建 `qml/musicplayer.js` - JavaScript 控制器
 
 ### 步骤 3：修改 main.cpp
 1. 创建 C++ 对象实例
@@ -219,8 +212,7 @@ QTmusic/
 │   ├── Content.qml                  # 内容区域
 │   ├── Actions.qml                  # Action 定义
 │   ├── Dialogs.qml                  # 对话框
-│   ├── Player.qml                   # MediaPlayer 封装
-│   └── musicplayer.js               # JavaScript 控制器
+│   └── Player.qml                   # MediaPlayer 封装
 └── resources/
     └── qml.qrc                      # QML 资源文件
 ```
